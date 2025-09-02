@@ -1,0 +1,497 @@
+@import url("https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;600;700&display=swap");
+
+:root {
+  --max-width: 1440px;
+  --primary-color: #050537;
+  --secondary-color: #f03137;
+  --bg-color: #f3f3f6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  font-family: "Red Hat Display", sans-serif;
+}
+
+img {
+  display: flex;
+  width: 100%;
+}
+
+nav {
+  position: fixed;
+  width: 100%;
+  z-index: 9;
+}
+
+.nav__container {
+  min-width: 320px;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav__logo img {
+  width: 150px;
+  padding: 1rem;
+}
+
+.nav__actions {
+  display: flex;
+}
+
+.nav__actions button {
+  width: 3.2rem;
+  padding: 0.75rem;
+  background-color: transparent;
+}
+
+.menu__container {
+  background: url("./pictures/menubgpic.webp");
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: 0;
+  transform: translateY(-200%);
+  margin-top: 3.2rem;
+  padding-top: 3rem;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.menu__container.is-open {
+  transform: translate(0);
+}
+
+.solution__container.is-active {
+  transform: translate(0);
+}
+
+.menu {
+  margin-bottom: 8rem;
+}
+
+.menu li {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem auto;
+  padding: 0.5rem;
+  background-color: white;
+}
+
+.menu li a {
+  color: #050537;
+  font-size: 1rem;
+}
+
+.menu button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  font-size: 1.5rem;
+  background-color: var(--secondary-color);
+}
+
+
+
+.extra__links {
+  margin-bottom: 4rem;
+}
+
+.extra__links li {
+  width: 90%;
+  margin: 1rem auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.extra__links img {
+  width: 2rem;
+}
+
+.solution__container {
+  background-color: var(--bg-color);
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin-top: 3.2rem;
+  width: 100%;
+  margin-bottom: 10rem;
+  transform: translateX(-100%);
+}
+
+.solution__grid {
+  max-width: var(--max-width);
+  padding: 2.5rem 1.2rem 5rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.solution__main h2 {
+  width: max-content;
+  font-size: 1.5rem;
+  font-weight: 600;
+  position: relative;
+  color: var(--primary-color);
+  cursor: pointer;
+  margin-bottom: 2rem;
+}
+
+.solution__main h2::after {
+  content: "";
+  background-color: var(--secondary-color);
+  position: absolute;
+  height: 3px;
+  width: 65px;
+  left: 0;
+  bottom: -0.75rem;
+  transition: width 0.5s;
+}
+
+.solution__main ul li,
+.solution__footer ul li {
+  margin-bottom: 2rem;
+  position: relative;
+  width: max-content;
+}
+
+.solution__main ul li:first-child::after,
+.solution__main ul li:nth-child(2)::after,
+.solution__main ul li:last-child::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  width: 30px;
+  background-color: var(--secondary-color);
+  left: 0;
+  bottom: -0.75rem;
+  transition: width 1s;
+}
+
+.solution__footer ul li:first-child::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  width: 30px;
+  background-color: #472cbf;
+  left: 0;
+  bottom: -0.75rem;
+  transition: width 0.5s ease-in-out;
+}
+
+.solution__main a,
+.solution__footer a {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.solution__main h2:hover::after,
+.solution__main ul li:first-child:hover::after,
+.solution__main ul li:nth-child(2):hover::after,
+.solution__footer ul li:first-child:hover::after,
+.solution__main ul li:last-child:hover::after {
+  width: 100%;
+}
+
+.nav__actions .is-active {
+  background-color: var(--secondary-color);
+}
+
+.solution__main ul li:last-child {
+  margin: 3rem 0;
+}
+
+.solution__footer ul li:nth-child(n + 2) {
+  font-size: 0.85rem;
+}
+
+.solution__footer .back-btn-container {
+  display: flex;
+  justify-content: end;
+  margin-right: 1.5rem;
+}
+
+.solution__footer button {
+  background-color: transparent;
+  width: 2rem;
+  font-size: 1.5rem;
+  border: 2px solid var(--secondary-color);
+}
+
+.solution__container .solution__grid .solution-sidebar {
+  display: none;
+}
+
+.solution-card {
+  width: 215px;
+  height: 270px;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("./pictures/fighter-jet-f-15-strike-eagle-fighter-aircraft-jet-fighter-76964.jpeg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  position: relative;
+  margin-bottom: 2rem;
+  padding: 1rem;
+}
+
+.solution-card h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.solution-card p {
+  font-size: 0.925rem;
+  line-height: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.solution-card button {
+  width: 95%;
+  color: white;
+  background-color: red;
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  position: relative;
+}
+
+.solution-card button span {
+  position: absolute;
+  color: black;
+  font-size: 1.5rem;
+  top: 0.55rem;
+  right: 4rem;
+}
+
+.solution__footer li:nth-child(3) a:nth-of-type(2),
+.solution__footer li:nth-child(3) a:nth-of-type(3) {
+  display: none;
+  margin: 1rem 1.3rem;
+}
+
+@media (min-width: 768px) {
+  nav {
+    position: static;
+    margin: 0;
+  }
+
+  .nav__logo img {
+    width: 160px;
+    margin-left: 1rem;
+  }
+
+  .nav__content {
+    display: flex;
+    margin-right: 1rem;
+  }
+
+  #menu__btn {
+    display: none;
+  }
+
+  .menu__container {
+    position: static;
+    transform: translate(0);
+    display: flex;
+    justify-content: space-between;
+    background: transparent;
+    z-index: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu {
+    display: flex;
+    margin: 0;
+  }
+
+  .menu li {
+    margin: 0;
+    cursor: pointer;
+    padding: 0 1rem;
+  }
+
+  .menu .is-active {
+    background-color: var(--secondary-color);
+  }
+
+  .menu button {
+    display: none;
+  }
+
+  .menu__container .extra__links {
+    display: none;
+  }
+
+  .menu .is-active a,
+  .menu .is-active a:hover {
+    color: white;
+  }
+
+  .menu li a:hover {
+    color: var(--secondary-color);
+    transition: 0.5s;
+  }
+
+  .menu li .is-active {
+    color: white;
+    background-color: var(--secondary-color);
+  }
+
+  .solution__container {
+    position: absolute;
+    background: linear-gradient(
+        rgba(223, 214, 214, 0.2),
+        rgba(223, 214, 214, 0.2)
+      ),
+      url("./pictures/menubgpic.webp");
+    background-size: cover;
+    background-position: center;
+    margin-top: 3.3rem;
+  }
+
+  .solution__grid {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    padding: 2rem;
+    padding-bottom: 0.2rem;
+  }
+
+  .solution__main h2 {
+    font-size: 2.2rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .solution__main h2::after {
+    height: 6px;
+    width: 60px;
+  }
+
+  .solution__main ul li:first-child {
+    margin-bottom: 3rem;
+  }
+
+  .solution__main ul li:nth-child(2) {
+    margin-bottom: 1.5rem;
+  }
+
+  .solution__footer {
+    margin-top: 6.5rem;
+  }
+
+  .solution__main ul li:nth-child(3),
+  .solution__main ul li:nth-child(4),
+  .solution__main ul li:nth-child(5) {
+    margin-bottom: 1rem;
+  }
+
+  .solution__footer ul li:nth-last-child(-n + 3) {
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .solution__footer .back-btn-container {
+    display: none;
+  }
+
+  .nav__actions {
+    display: flex;
+  }
+
+  .solution__container .solution__grid .solution-sidebar {
+    display: block;
+    margin-top: 1rem;
+  }
+
+  .extra__links li {
+    margin: 1rem 0;
+  }
+
+  .extra__links{
+    margin-bottom: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav__logo img {
+    width: 200px;
+  }
+
+  .menu li a {
+    font-size: 1.1rem;
+  }
+
+  .menu li {
+    padding: 0.75rem 1.5rem;
+  }
+
+  .solution__grid {
+    margin-top: 1.5rem;
+  }
+
+  .solution__main h2 {
+    font-size: 3rem;
+  }
+
+  .solution__footer {
+    margin-top: 7.5rem;
+  }
+
+  .solution__container {
+    margin-top: 3.7rem;
+  }
+
+  .solution-sidebar .solution-card {
+    width: 315px;
+    height: auto;
+  }
+
+  .solution-card button{
+    width: 70%;
+  }
+
+  .solution-card button span{
+    top: 0.4rem;
+    opacity: 0.9;
+    left: 4rem;
+  }
+
+  .solution__footer li:nth-child(3) a:nth-of-type(2),
+  .solution__footer li:nth-child(3) a:nth-of-type(3) {
+    display: block;
+  }
+}
